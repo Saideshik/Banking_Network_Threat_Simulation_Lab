@@ -1,0 +1,7 @@
+Architecture Diagram (refer to architecture.png)
+
+- pfSense provides WAN-LAN segregation and firewall rules.
+- Snort runs as an IDS/IPS (in pfSense or separate VM) and logs alerts.
+- Splunk collects logs from pfSense (syslog), Snort, and Windows/Linux clients.
+- Wireshark used by analyst to capture packet-level evidence on LAN interface.
+- Kali acts as attacker to generate traffic (nmap, hydra, etc.).

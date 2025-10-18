@@ -1,0 +1,19 @@
+# Splunk example searches and saved searches (splunk/searches.txt)
+
+# 1) Top Source IPs in last 24 hours
+index=main sourcetype=snort OR sourcetype=syslog | stats count by src_ip | sort -count
+
+# 2) Count of Snort signature alerts by signature name
+index=main sourcetype=snort | stats count by signature | sort -count
+
+# 3) SYN scan detection (many SYNs from same IP)
+index=main sourcetype=snort "TCP SYN Scan detected" | stats count by src_ip, dest_ip
+
+# 4) Failed login attempts on Windows hosts (via Universal Forwarder)
+index=main sourcetype="WinEventLog:Security" EventCode=4625 | stats count by Account_Name, src_ip
+
+# 5) Brute force detection (SSH)
+index=main sourcetype=syslog (message="Possible SSH brute-force" OR dest_port=22) | stats count by src_ip dest_ip
+
+# 6) Dashboard panel idea: Recent Alerts
+index=main sourcetype=snort OR sourcetype=syslog | table _time, src_ip, dest_ip, signature, msg | sort -_time

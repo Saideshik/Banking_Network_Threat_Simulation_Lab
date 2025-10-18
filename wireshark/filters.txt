@@ -1,0 +1,16 @@
+# Wireshark filter cheatsheet (wireshark/filters.txt)
+
+# Show only SYN packets (SYN scan)
+tcp.flags.syn == 1 && tcp.flags.ack == 0
+
+# Follow HTTP requests
+http.request
+
+# Show failed TCP connections (RST)
+tcp.flags.reset == 1
+
+# Filter on specific IP
+ip.addr == 192.168.10.20
+
+# Show DNS queries
+dns.qry.name
